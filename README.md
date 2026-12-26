@@ -1,8 +1,9 @@
-# Video Compressor
+# PalCompressor
 
 Make videos small enough for Discord and WhatsApp, on Linux and Windows. One file to open, nothing to install.
+It was called Video Compressor up to version 2.0.0.
 
-![The Video Compressor window with two videos in the list](screenshot.png)
+![The PalCompressor window with two videos in the list](screenshot.png)
 
 - **Discord preset**: stay below 20, 50 or 500 MB.
 - **WhatsApp preset**: stay below 64 MB.
@@ -21,11 +22,11 @@ Get the file for your system from the [Releases](../../releases/latest) page.
 
 | System | File | How |
 |---|---|---|
-| Linux (64-bit) | `Video-Compressor-x86_64.AppImage` | make it executable (file properties, or `chmod +x`), then double-click |
-| Windows 10/11 (64-bit) | `Video-Compressor.exe` | double-click |
+| Linux (64-bit) | `PalCompressor-x86_64.AppImage` | make it executable (file properties, or `chmod +x`), then double-click |
+| Windows 10/11 (64-bit) | `PalCompressor.exe` | double-click |
 
 Windows may show a SmartScreen warning because the file is not signed: choose **More info**, then **Run anyway**.
-The first time, the exe unpacks ffmpeg into `%LOCALAPPDATA%\video-compressor`, which takes a few seconds.
+The first time, the exe unpacks ffmpeg into `%LOCALAPPDATA%\palcompressor`, which takes a few seconds.
 
 ## Good to know
 

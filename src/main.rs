@@ -20,8 +20,8 @@ use settings::Settings;
 fn window_options() -> eframe::NativeOptions {
     let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"));
     let mut viewport = ViewportBuilder::default()
-        .with_title("Video Compressor")
-        .with_app_id("video-compressor")
+        .with_title("PalCompressor")
+        .with_app_id("palcompressor")
         .with_inner_size([900.0, 740.0])
         .with_min_inner_size([720.0, 600.0]);
     if let Ok(icon) = icon {
@@ -49,7 +49,7 @@ fn main() -> ExitCode {
         return self_test::run(source, target);
     }
     let result = eframe::run_native(
-        "video-compressor",
+        "palcompressor",
         window_options(),
         Box::new(|cc| Ok(Box::new(App::new(&cc.egui_ctx, Settings::load(), args)))),
     );
@@ -57,7 +57,7 @@ fn main() -> ExitCode {
         eprintln!("{e}");
         rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
-            .set_title("Video Compressor")
+            .set_title("PalCompressor")
             .set_description(format!("The window could not be opened.\n{e}"))
             .show();
         return ExitCode::FAILURE;

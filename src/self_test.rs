@@ -58,7 +58,7 @@ fn window(video: &Path, picture: &Path) -> Result<(), String> {
     let screenshot = Screenshot::default();
     let (videos, saved) = (vec![video.to_path_buf()], screenshot.clone());
     eframe::run_native(
-        "video-compressor",
+        "palcompressor",
         crate::window_options(),
         Box::new(|cc| {
             let mut app = App::new(&cc.egui_ctx, Settings::default(), videos);

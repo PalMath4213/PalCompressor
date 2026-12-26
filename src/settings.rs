@@ -143,7 +143,7 @@ fn repair<T: PartialEq + Copy>(value: &mut T, choices: &[(&str, T)], default: T)
 }
 
 impl Settings {
-    fn file() -> Option<PathBuf> {
+    fn file(app: &str) -> Option<PathBuf> {
         let folder = if cfg!(windows) {
             PathBuf::from(env::var_os("APPDATA")?)
         } else {
@@ -152,12 +152,14 @@ impl Settings {
                 .filter(|p| p.is_absolute())
                 .or_else(|| Some(PathBuf::from(env::var_os("HOME")?).join(".config")))?
         };
-        Some(folder.join("video-compressor").join("settings.json"))
+        Some(folder.join(app).join("settings.json"))
     }
 
     pub fn load() -> Self {
-        let text = Self::file()
-            .and_then(|f| fs::read_to_string(f).ok())
+        // The second one is the name of the app up to version 2.0.0
+        let text = ["palcompressor", "video-compressor"]
+            .into_iter()
+            .find_map(|app| fs::read_to_string(Self::file(app)?).ok())
             .unwrap_or_default();
         Self::parse(&text)
     }
@@ -177,7 +179,7 @@ impl Settings {
     }
 
     pub fn save(&self) -> io::Result<()> {
-        let Some(file) = Self::file() else {
+        let Some(file) = Self::file("palcompressor") else {
             return Ok(());
         };
         fs::create_dir_all(file.parent().unwrap())?;

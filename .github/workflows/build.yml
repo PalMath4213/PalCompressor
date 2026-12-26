@@ -27,13 +27,13 @@ jobs:
         run: |
           dist/AppDir/ffmpeg/bin/ffmpeg -v error -f lavfi -i testsrc2=d=4:s=1280x720 -f lavfi -i sine=d=4 -shortest sample.mp4
           timeout 300 xvfb-run -s "-screen 0 1280x1024x24" \
-            dist/Video-Compressor-x86_64.AppImage --appimage-extract-and-run --self-test sample.mp4 result.mp4
+            dist/PalCompressor-x86_64.AppImage --appimage-extract-and-run --self-test sample.mp4 result.mp4
           ls -l result* dist/*.AppImage
           test "$(ls result*.mp4 | wc -l)" = 4
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: dist/Video-Compressor-x86_64.AppImage
+          path: dist/PalCompressor-x86_64.AppImage
       - uses: actions/upload-artifact@v7
         with:
           name: screenshot-linux
@@ -57,13 +57,13 @@ jobs:
         run: |
           dist/ffmpeg/ffmpeg.exe -v error -f lavfi -i testsrc2=d=4:s=1280x720 -f lavfi -i sine=d=4 -shortest sample.mp4
           mv dist/ffmpeg dist/ffmpeg-moved
-          timeout 300 dist/Video-Compressor.exe --self-test sample.mp4 result.mp4 || { cat result.error.txt; exit 1; }
+          timeout 300 dist/PalCompressor.exe --self-test sample.mp4 result.mp4 || { cat result.error.txt; exit 1; }
           ls -l result* dist/*.exe
           test "$(ls result*.mp4 | wc -l)" = 4
       - uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: dist/Video-Compressor.exe
+          path: dist/PalCompressor.exe
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -85,4 +85,4 @@ jobs:
       - name: Create a draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --draft --title "Video Compressor ${GITHUB_REF_NAME#v}"
+        run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --draft --title "PalCompressor ${GITHUB_REF_NAME#v}"

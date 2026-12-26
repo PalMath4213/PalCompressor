@@ -375,7 +375,7 @@ impl App {
     fn header(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
             ui.label(
-                RichText::new("Video Compressor")
+                RichText::new("PalCompressor")
                     .size(23.0)
                     .family(theme::bold()),
             );

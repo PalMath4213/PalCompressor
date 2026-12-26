@@ -2250,6 +2250,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "palcompressor"
+version = "2.0.1"
+dependencies = [
+ "eframe",
+ "image",
+ "lzma-rust2",
+ "open",
+ "rfd",
+ "serde",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "winit",
+ "winresource",
+]
+
+[[package]]
 name = "parking"
 version = "2.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3313,23 +3330,6 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-
-[[package]]
-name = "video-compressor"
-version = "2.0.0"
-dependencies = [
- "eframe",
- "image",
- "lzma-rust2",
- "open",
- "rfd",
- "serde",
- "serde_json",
- "tar",
- "tempfile",
- "winit",
- "winresource",
-]
 
 [[package]]
 name = "wasm-bindgen"

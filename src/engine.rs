@@ -490,11 +490,11 @@ pub fn compress(
 
     // Write to a temporary file, so a failure never leaves half a video behind
     let output = tempfile::Builder::new()
-        .prefix(".video-compressor-")
+        .prefix(".palcompressor-")
         .tempfile_in(folder)?
         .into_temp_path();
     let workdir = tempfile::Builder::new()
-        .prefix("video-compressor-")
+        .prefix("palcompressor-")
         .tempdir()?;
     let mut options = options.clone();
     options.gpu &= find_gpu().is_some();

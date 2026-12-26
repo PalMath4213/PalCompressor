@@ -18,7 +18,11 @@ pub fn ffmpeg_folder(is_usable: impl Fn(&Path) -> bool) -> Option<PathBuf> {
 #[cfg(bundled_ffmpeg)]
 pub fn ffmpeg_folder(is_usable: impl Fn(&Path) -> bool) -> Option<PathBuf> {
     let parent = std::env::var_os("LOCALAPPDATA").map_or_else(std::env::temp_dir, PathBuf::from);
-    let parent = parent.join("video-compressor");
+    let old = parent.join("video-compressor"); // the name of the app up to version 2.0.0
+    let parent = parent.join("palcompressor");
+    if !parent.exists() {
+        let _ = std::fs::rename(old, &parent);
+    }
     let folder = parent.join(concat!("ffmpeg-", env!("FFMPEG_ID")));
     if is_usable(&folder) {
         return Some(folder);

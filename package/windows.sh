@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds dist/Video-Compressor.exe, with ffmpeg inside. Needs Python for the archives.
+# Builds dist/PalCompressor.exe, with ffmpeg inside. Needs Python for the archives.
 # TARGET chooses another toolchain, for example x86_64-pc-windows-gnu to build from Linux.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,4 +23,4 @@ END
 # The C runtime goes inside too, or some PCs would ask for the Visual C++ package
 export RUSTFLAGS="-C target-feature=+crt-static" FFMPEG_ARCHIVE=dist/ffmpeg.tar.xz
 cargo build --release --locked --target "$target"
-cp "${CARGO_TARGET_DIR:-target}/$target/release/video-compressor.exe" dist/Video-Compressor.exe
+cp "${CARGO_TARGET_DIR:-target}/$target/release/palcompressor.exe" dist/PalCompressor.exe
